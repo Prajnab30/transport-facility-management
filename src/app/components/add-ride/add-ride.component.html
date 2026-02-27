@@ -1,0 +1,50 @@
+<div class="form-wrapper">
+  <h2>Add New Ride</h2>
+
+  <form [formGroup]="rideForm" (ngSubmit)="submit()">
+
+    <div class="form-group">
+      <label>Employee ID</label>
+      <input type="text" formControlName="employeeId" />
+      <div class="error" *ngIf="rideForm.get('employeeId')?.touched && rideForm.get('employeeId')?.invalid">
+        Employee ID is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Vehicle Type</label>
+      <select formControlName="vehicleType">
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Vehicle Number</label>
+      <input type="text" formControlName="vehicleNo" />
+    </div>
+
+    <div class="form-group">
+      <label>Vacant Seats</label>
+      <input type="number" formControlName="vacantSeats" min="1" />
+    </div>
+
+    <div class="form-group">
+      <label>Time</label>
+      <input type="time" formControlName="time" />
+    </div>
+
+    <div class="form-group">
+      <label>Pick-up Point</label>
+      <input type="text" formControlName="pickupPoint" />
+    </div>
+
+    <div class="form-group">
+      <label>Destination</label>
+      <input type="text" formControlName="destination" />
+    </div>
+
+    <button type="submit" [disabled]="rideForm.invalid">Add Ride</button>
+
+  </form>
+</div>

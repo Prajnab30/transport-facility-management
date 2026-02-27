@@ -1,0 +1,54 @@
+<div class="ride-list-container">
+    <h2>Available Rides</h2>
+
+    <div class="filter-section">
+    <label>Filter by Vehicle:</label>
+    <select [(ngModel)]="filterType">
+        <option value="">All</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+    </select>
+
+    <label>Filter by Time:</label>
+    <input type="time" [(ngModel)]="filterTime" />
+
+    <button (click)="applyFilter()">Apply</button>
+    </div>
+
+    <div *ngIf="rides.length === 0">
+    No rides available.
+    </div>
+
+    <div class="ride-card" *ngFor="let ride of rides">
+
+    <p><strong>Employee:</strong> {{ ride.employeeId }}</p>
+    <p><strong>Vehicle:</strong> {{ ride.vehicleType }}</p>
+    <p><strong>Vehicle No:</strong> {{ ride.vehicleNo }}</p>
+    <p><strong>Seats Left:</strong> {{ ride.vacantSeats }}</p>
+    <p><strong>Time:</strong> {{ ride.time }}</p>
+    <p><strong>Pickup:</strong> {{ ride.pickupPoint }}</p>
+    <p><strong>Destination:</strong> {{ ride.destination }}</p>
+
+    <!-- <app-pick-ride
+    [rideId]="ride.id"
+    *ngIf="ride.vacantSeats > 0">
+    </app-pick-ride>
+
+    <div *ngIf="ride.vacantSeats === 0" class="error">
+    No seats available
+    </div> -->
+
+
+    <div class="book-section">
+        <input type="text" #empId placeholder="Your Employee ID" />
+        <button (click)="book(ride.id, empId.value)">Book Ride</button>
+    </div>
+
+    <div class="error" *ngIf="activeRideId === ride.id && errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <div class="success" *ngIf="activeRideId === ride.id &&successMessage">
+        {{ successMessage }}
+    </div>
+</div>

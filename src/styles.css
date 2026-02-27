@@ -1,1 +1,98 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+.heading {
+    text-align: center;
+}
+.wrapper-block {
+    padding: 15px;
+}
+.form-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 6px;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.ride-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.book-section {
+  margin-top: 10px;
+}
+.toggle-section {
+    display: flex;
+    justify-content: center;
+    label {
+        font-size: 22px;
+        margin: 5px;
+    }
+}
+.form-wrapper {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    left: 13%;
+    position: relative;
+    width: 75%;
+}
+.ride-list-container {
+    padding: 10px;
+    left: 13%;
+    position: relative;
+}
+.ride-list-container input {
+  padding: 6px;
+  margin-right: 5px;
+}
+
+.ride-list-container button {
+  padding: 6px 10px;
+}
+.ride-card {
+    width: 75%;
+}
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.success {
+  color: green;
+  font-size: 13px;
+  margin-top: 5px;
+}

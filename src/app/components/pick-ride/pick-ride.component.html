@@ -1,0 +1,17 @@
+<div class="pick-container">
+  <input
+    type="text"
+    [(ngModel)]="employeeId"
+    placeholder="Enter Employee ID"
+  />
+
+  <button (click)="bookRide()">Pick the ride</button>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+</div>
